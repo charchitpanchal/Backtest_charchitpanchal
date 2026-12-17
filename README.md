@@ -2,6 +2,12 @@
 
 A Python backtesting pipeline that cleans raw historical OHLCV stock data (`prices.csv`), runs an independent 20/50-day Simple Moving Average (SMA) crossover strategy per stock (`AAPL`, `GOOGL`, `MSFT`), and generates trade logs, equity curves, charts, and JSON performance reports.
 
+
+## Repository and Detailed Documentation
+
+- **GitHub repository:** [Backtest_charchitpanchal](https://github.com/charchitpanchal/Backtest_charchitpanchal)
+- **Detailed project documentation:** [PROJECT_DOCUMENTATION.md](PROJECT_DOCUMENTATION.md)
+
 ---
 
 ## 1. Setup
