@@ -19,7 +19,8 @@ def make_raw_rows():
 
 class TestDataLoader(unittest.TestCase):
     def test_schema_is_normalized_and_required_columns_are_enforced(self):
-        raw = make_raw_rows().rename(columns={"Symbol": "symbol"})
+        raw = make_raw_rows()
+        raw.columns = [f" {column.upper()} " for column in raw.columns]
         cleaned = validate_schema(raw)
         self.assertEqual(
             list(cleaned.columns),
