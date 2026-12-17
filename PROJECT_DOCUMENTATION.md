@@ -39,6 +39,11 @@ Backtest_charchitpanchal/
 ├── metrics.py
 ├── main.py
 ├── .gitignore
+├── tests/
+│   ├── test_data_loader.py
+│   ├── test_strategy.py
+│   ├── test_metrics.py
+│   └── test_parameter_sweep.py
 └── output/
     ├── trades.csv
     ├── equity_curve.csv
@@ -55,6 +60,7 @@ Backtest_charchitpanchal/
 | `metrics.py` | Completed-trade pairing, buy-and-hold benchmark, combined metrics, and per-stock metrics. |
 | `main.py` | Command-line interface and orchestration of the pipeline, outputs, and parameter sweep. |
 | `requirements.txt` | Python dependencies. |
+| `tests/` | Automated unit tests for data cleaning, strategy logic, metrics, and parameter-sweep helpers. |
 | `README.md` | Quick-start instructions, project structure, cleaning decisions, and results summary. |
 | `output/trades.csv` | Completed entry/exit round trips. |
 | `output/equity_curve.csv` | Daily equity and portfolio series. |
@@ -324,7 +330,28 @@ The project was audited using the following checks:
 
 The verification scripts were used during development/audit. They are not listed in the published repository structure above unless separately added to the repository.
 
-## 13. Assumptions and Limitations
+## 13. Automated Test Cases
+
+The repository contains a lightweight unit-test suite built with Python's standard-library `unittest` framework. The tests use synthetic input data and do not modify the supplied historical dataset or the generated output files.
+
+Run all tests from the repository root:
+
+```powershell
+python -m unittest discover -s tests -v
+```
+
+### Test coverage
+
+| Test module | Coverage |
+|---|---|
+| `test_data_loader.py` | Required schema, mixed date parsing, forward-fill behavior and imputation flags, duplicate symbol/date removal, missing columns, and empty input. |
+| `test_strategy.py` | BUY and SELL crossover generation, exclusion of imputed closes from indicators/signals, invalid SMA windows, empty input, and invalid starting capital. |
+| `test_metrics.py` | BUY/SELL pairing, transaction-cost-aware P&L, unfinished positions, quantity mismatch, required CSV column order, total return, and maximum drawdown. |
+| `test_parameter_sweep.py` | Valid fast/slow combinations, duplicate parameter removal, invalid/empty ranges, and Sharpe-based ranking including undefined Sharpe values. |
+
+These are focused unit tests of individual functions. They complement, rather than replace, the end-to-end backtest and the separate verification scripts used during the project audit.
+
+## 14. Assumptions and Limitations
 
 - The results depend on the supplied historical dataset and the selected date range.
 - Forward-filled closes are a data-continuity assumption; they are not observed market prices.
@@ -334,7 +361,7 @@ The verification scripts were used during development/audit. They are not listed
 - The parameter sweep ranks historical results and can overfit.
 - The system is a backtesting/educational project, not investment advice or a live execution engine.
 
-## 14. Potential Future Improvements
+## 15. Potential Future Improvements
 
 - Add out-of-sample and walk-forward evaluation.
 - Model slippage, brokerage fees, taxes, and liquidity constraints.
@@ -343,7 +370,7 @@ The verification scripts were used during development/audit. They are not listed
 - Add automated tests to the repository and a continuous-integration workflow.
 - Add optional live historical-data retrieval with clear data-source and reproducibility controls.
 
-## 15. Repository
+## 16. Repository
 
 Source code, input dataset, generated outputs, and the quick-start README are available here:
 
