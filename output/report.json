@@ -1,0 +1,168 @@
+{
+  "parameters": {
+    "data_file": "prices.csv",
+    "short_window": 20,
+    "long_window": 50,
+    "capital_per_stock": 100000.0,
+    "combined_initial_capital": 300000.0,
+    "transaction_cost_rate": 0.001,
+    "risk_free_rate": 0.04
+  },
+  "data_cleaning_summary": {
+    "original_rows": 2271,
+    "cleaned_rows": 2226,
+    "excluded_rows_total": 45,
+    "excluded_breakdown": {
+      "invalid_symbol": 0,
+      "invalid_date": 0,
+      "symbol_date_duplicates": 45,
+      "leading_unfillable_no_bfill": 0
+    },
+    "exact_duplicates": 44,
+    "symbol_date_duplicates": 45,
+    "imputed_counts": {
+      "close_ffill": 54,
+      "volume_ffill": 53
+    },
+    "actual_observations": 2121,
+    "missing_before": {
+      "symbol": 0,
+      "date": 0,
+      "open": 0,
+      "high": 0,
+      "low": 0,
+      "close": 28,
+      "volume": 55
+    },
+    "missing_after": {
+      "symbol": 0,
+      "date": 0,
+      "open": 0,
+      "high": 0,
+      "low": 0,
+      "close": 0,
+      "volume": 0
+    },
+    "invalid_values_flagged": {
+      "open_non_positive": 0,
+      "high_non_positive": 0,
+      "low_non_positive": 0,
+      "close_non_positive": 11,
+      "high_lt_low": 0,
+      "close_outside_hl": 15,
+      "volume_negative": 0
+    },
+    "symbols": [
+      "AAPL",
+      "GOOGL",
+      "MSFT"
+    ],
+    "rows_per_symbol": {
+      "AAPL": 742,
+      "GOOGL": 744,
+      "MSFT": 740
+    },
+    "date_range": [
+      "2023-01-03",
+      "2025-11-17"
+    ]
+  },
+  "performance_metrics": {
+    "start_date": "2023-01-03",
+    "end_date": "2025-11-17",
+    "trading_days": 750,
+    "trading_days_per_year": 252,
+    "risk_free_rate_annual": 0.04,
+    "initial_equity": 300000.0,
+    "final_equity": 282967.88,
+    "total_return_pct": -5.6774,
+    "cagr_pct": -1.9473,
+    "annualized_volatility_pct": 11.1552,
+    "sharpe_ratio": -0.4791,
+    "max_drawdown_pct": -15.9177,
+    "max_drawdown_peak_date": "2024-12-11",
+    "max_drawdown_trough_date": "2025-10-24",
+    "num_completed_trades": 20,
+    "unfinished_positions": 0,
+    "win_rate_pct": 40.0,
+    "avg_win_pct": 6.8748,
+    "avg_loss_pct": -5.7844,
+    "profit_factor": 0.7533,
+    "profit_factor_infinite": false,
+    "buy_and_hold_return_pct": -14.1482
+  },
+  "per_stock_metrics": {
+    "AAPL": {
+      "start_date": "2023-01-03",
+      "end_date": "2025-11-17",
+      "trading_days": 750,
+      "trading_days_per_year": 252,
+      "risk_free_rate_annual": 0.04,
+      "initial_equity": 100000.0,
+      "final_equity": 76341.1,
+      "total_return_pct": -23.6589,
+      "cagr_pct": -8.6825,
+      "annualized_volatility_pct": 16.2512,
+      "sharpe_ratio": -0.7231,
+      "max_drawdown_pct": -28.8044,
+      "max_drawdown_peak_date": "2024-06-19",
+      "max_drawdown_trough_date": "2025-07-28",
+      "num_completed_trades": 6,
+      "unfinished_positions": 0,
+      "win_rate_pct": 16.67,
+      "avg_win_pct": 10.3722,
+      "avg_loss_pct": -7.0617,
+      "profit_factor": 0.2794,
+      "profit_factor_infinite": false,
+      "buy_and_hold_return_pct": -30.2764
+    },
+    "GOOGL": {
+      "start_date": "2023-01-03",
+      "end_date": "2025-11-17",
+      "trading_days": 750,
+      "trading_days_per_year": 252,
+      "risk_free_rate_annual": 0.04,
+      "initial_equity": 100000.0,
+      "final_equity": 98834.19,
+      "total_return_pct": -1.1658,
+      "cagr_pct": -0.3938,
+      "annualized_volatility_pct": 22.2622,
+      "sharpe_ratio": -0.0862,
+      "max_drawdown_pct": -31.7147,
+      "max_drawdown_peak_date": "2023-05-19",
+      "max_drawdown_trough_date": "2023-12-06",
+      "num_completed_trades": 8,
+      "unfinished_positions": 0,
+      "win_rate_pct": 62.5,
+      "avg_win_pct": 4.7369,
+      "avg_loss_pct": -7.3699,
+      "profit_factor": 0.948,
+      "profit_factor_infinite": false,
+      "buy_and_hold_return_pct": 14.1424
+    },
+    "MSFT": {
+      "start_date": "2023-01-03",
+      "end_date": "2025-11-17",
+      "trading_days": 750,
+      "trading_days_per_year": 252,
+      "risk_free_rate_annual": 0.04,
+      "initial_equity": 100000.0,
+      "final_equity": 107792.59,
+      "total_return_pct": 7.7926,
+      "cagr_pct": 2.5568,
+      "annualized_volatility_pct": 16.8211,
+      "sharpe_ratio": -0.0039,
+      "max_drawdown_pct": -23.0814,
+      "max_drawdown_peak_date": "2024-12-11",
+      "max_drawdown_trough_date": "2025-06-06",
+      "num_completed_trades": 6,
+      "unfinished_positions": 0,
+      "win_rate_pct": 33.33,
+      "avg_win_pct": 10.471,
+      "avg_loss_pct": -2.9986,
+      "profit_factor": 1.5643,
+      "profit_factor_infinite": false,
+      "buy_and_hold_return_pct": -26.3107
+    }
+  }
+}
