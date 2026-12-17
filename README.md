@@ -8,6 +8,21 @@ A Python backtesting pipeline that cleans raw historical OHLCV stock data (`pric
 - **GitHub repository:** [Backtest_charchitpanchal](https://github.com/charchitpanchal/Backtest_charchitpanchal)
 - **Detailed project documentation:** [PROJECT_DOCUMENTATION.md](PROJECT_DOCUMENTATION.md)
 
+
+## 7. Automated Tests
+
+The repository includes unit tests for data cleaning, SMA signals and validation, completed-trade calculations, portfolio metrics, and parameter-sweep logic.
+
+Run the test suite from the repository root:
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+The tests use Python's built-in `unittest` framework and do not require an additional test package. They use small synthetic DataFrames so they can run without changing the supplied `prices.csv` or generated backtest outputs.
+
+See [PROJECT_DOCUMENTATION.md](PROJECT_DOCUMENTATION.md) for the detailed testing overview.
+
 ---
 
 ## 1. Setup
@@ -76,6 +91,11 @@ backtest_yourname/
 ├── strategy.py          # Actual-only SMA signals and next-day open execution
 ├── metrics.py           # Combined and per-stock performance metrics & round-trip pairing
 ├── main.py              # CLI pipeline orchestrating execution and output generation
+├── tests/
+│   ├── test_data_loader.py
+│   ├── test_strategy.py
+│   ├── test_metrics.py
+│   └── test_parameter_sweep.py
 └── output/
     ├── trades.csv       # Completed round-trip trades (entry/exit, P&L, return %)
     ├── equity_curve.csv # Daily aligned cash, holdings, total equity, and returns
